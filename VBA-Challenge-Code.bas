@@ -43,7 +43,7 @@ volume = Range("G2").Value
 
 'Loop through the cells to check the tickers and do necesary calculations
 
-For i = 2 To counter - 1
+For i = 2 To counter
     If Cells(i + 1, 1) = tickerInitial Then
         'Update the volume
         volume = volume + Cells(i + 1, 7)
