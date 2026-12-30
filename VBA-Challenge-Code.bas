@@ -16,7 +16,6 @@ Sub vbaChallenge():
 Dim counter As Double
 Dim i As Double
 Dim j As Double
-Dim totalVolume As Double
 Dim volume As Double
 Dim totalVolume As Double
 Dim y_c As Double
@@ -66,7 +65,7 @@ For i = 2 To counter
         If y_c <> 0 Then
             percentchange = yearlychange / y_c
         Else
-            percentage = 0
+            percentchange = 0
         End If
              
         
@@ -106,7 +105,7 @@ For i = 2 To j - 1
     If Cells(i, 10) > 0 Then
         ' highlight positive change in green
         Cells(i, 10).Interior.Color = RGB(0, 255, 0)
-    ElseIf Cells(i, 10) < 0
+    ElseIf Cells(i, 10) < 0 Then
         ' highlight negative changes in red
         Cells(i, 10).Interior.Color = RGB(255, 0, 0)
     End If
