@@ -16,7 +16,18 @@ Sub vbaChallenge():
 Dim counter As Double
 Dim i As Double
 Dim j As Double
-
+Dim totalVolume As Double
+Dim volume As Double
+Dim totalVolume As Double
+Dim y_c As Double
+Dim yearlychange As Double
+Dim percentchange As Double
+Dim percentIncrease As Double
+Dim percentDecrease As Double
+Dim tickerInitial As String
+Dim greatTicker As String
+Dim leastTicker As String
+Dim volumeTicker As String
 
 'Fill in the headers
 Range("I1").Value = "Ticker"
@@ -52,7 +63,12 @@ For i = 2 To counter
         yearlychange = Cells(i, 6) - y_c
         
         'Get the percent change from the yearly change
-        percentchange = yearlychange / y_c
+        If y_c <> 0 Then
+            percentchange = yearlychange / y_c
+        Else
+            percentage = 0
+        End If
+             
         
         'Update the ticker in the summary table
         Cells(j, 9) = tickerInitial
@@ -90,7 +106,7 @@ For i = 2 To j - 1
     If Cells(i, 10) > 0 Then
         ' highlight positive change in green
         Cells(i, 10).Interior.Color = RGB(0, 255, 0)
-    Else
+    ElseIf Cells(i, 10) < 0
         ' highlight negative changes in red
         Cells(i, 10).Interior.Color = RGB(255, 0, 0)
     End If
